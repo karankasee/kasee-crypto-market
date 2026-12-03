@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kasee Crypto Market</title>
+<style>
+:root{--bg:#0b1020;--panel:#121a2d;--panel2:#18233a;--text:#edf3ff;--muted:#93a4c2;--line:#26334e;--green:#21c58e;--red:#ff6b78;--blue:#6ea8ff;--gold:#f4c76b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,Arial,sans-serif}
+header{border-bottom:1px solid var(--line);background:#0d1426;position:sticky;top:0;z-index:5}
+.wrap{max-width:1180px;margin:auto;padding:16px 20px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:20px;letter-spacing:.2px}
+.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#39d6a3,#478cff);display:grid;place-items:center;color:#081323;font-weight:900}
+nav{display:flex;gap:8px;flex-wrap:wrap}nav a{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:9px}nav a.active,nav a:hover{background:var(--panel2);color:var(--text)}
+.actions{display:flex;gap:8px;align-items:center}.btn,select,input{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:9px;padding:10px 12px}.btn{cursor:pointer}.btn.primary{background:var(--green);color:#061b16;border:0;font-weight:800}
+main{max-width:1180px;margin:auto;padding:26px 20px 60px}
+.notice{background:#1b2a3c;border:1px solid #36506a;color:#c5d7ed;padding:11px 14px;border-radius:12px;font-size:13px;margin-bottom:20px}
+.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin:22px 0}
+h1{font-size:clamp(27px,4vw,38px);margin:0 0 5px}.sub{color:var(--muted);margin:0}
+.pill{display:inline-block;background:#24354d;color:#b8d4f5;border-radius:99px;padding:5px 10px;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:20px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px}
+.klabel{color:var(--muted);font-size:12px}.big{font-size:25px;font-weight:800;margin-top:5px}.positive{color:var(--green)}.negative{color:var(--red)}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:28px 0 12px}
+h2{font-size:20px;margin:0}.tools{display:flex;gap:8px;flex-wrap:wrap}
+input{min-width:220px}select{cursor:pointer}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+table{width:100%;border-collapse:collapse;min-width:720px}th,td{text-align:right;padding:13px 15px;border-bottom:1px solid var(--line);white-space:nowrap}th{font-size:12px;color:var(--muted);font-weight:600;background:#141e32}td:first-child,th:first-child{text-align:left}tr:last-child td{border-bottom:0}
+.coin{display:flex;align-items:center;gap:10px;text-align:left}.coinicon{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#263752;font-size:12px;font-weight:800}.coinname{font-weight:700}.symbol{color:var(--muted);font-size:12px;margin-left:5px}.star{background:none;border:0;color:#71819d;cursor:pointer;font-size:18px}.star.on{color:var(--gold)}
+footer{color:var(--muted);font-size:12px;text-align:center;padding:24px 12px;border-top:1px solid var(--line)}
+.small{font-size:12px;color:var(--muted)}.empty{padding:28px;text-align:center;color:var(--muted)}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}nav{order:3;width:100%}}
+@media(max-width:460px){.grid{grid-template-columns:1fr 1fr}.wrap,main{padding-left:13px;padding-right:13px}.big{font-size:21px}.brand{font-size:17px}}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+ <div class="brand"><div class="logo">K</div><span>KASEE <span style="color:#55d7ad">CRYPTO</span> MARKET</span></div>
+ <nav><a class="active" href="#markets">Markets</a><a href="#watchlist">Watchlist</a><a href="#about">About</a></nav>
+ <div class="actions"><select id="currency" aria-label="Currency"><option value="USD">USD $</option><option value="KES">KES KSh</option></select><button class="btn" id="refresh">↻ Refresh demo</button></div>
+</div></header>
+<main>
+ <div class="notice"><strong>Prototype mode:</strong> Prices below are illustrative demo values, not live market quotes. Connect a licensed market-data API before publishing real prices or selling subscriptions.</div>
+ <div class="hero"><div><span class="pill">CRYPTO MARKET OVERVIEW</span><h1>Understand the market.</h1><p class="sub">Track 50 popular cryptocurrencies from one simple dashboard.</p></div><div class="small">Market data status: <strong style="color:var(--gold)">Demo data</strong></div></div>
+ <div class="grid">
+  <div class="card"><div class="klabel">Tracked assets</div><div class="big">50</div><div class="small">Starter market list</div></div>
+  <div class="card"><div class="klabel">Bitcoin (demo)</div><div class="big" id="btc">$67,420.00</div><div class="small positive">+2.40% · illustrative</div></div>
+  <div class="card"><div class="klabel">Ethereum (demo)</div><div class="big" id="eth">$3,520.00</div><div class="small positive">+1.15% · illustrative</div></div>
+  <div class="card"><div class="klabel">Your watchlist</div><div class="big" id="watchCount">0</div><div class="small">Coins saved on this page</div></div>
+ </div>
+ <div class="sectionhead" id="markets"><div><h2>Cryptocurrency markets</h2><div class="small">Select the star to add a coin to your watchlist.</div></div>
+  <div class="tools"><input id="search" placeholder="Search name or symbol…" aria-label="Search coins"><select id="filter"><option value="all">All 50 coins</option><option value="watch">Watchlist only</option></select></div>
+ </div>
+ <div class="tablewrap"><table><thead><tr><th># / Asset</th><th>Price</th><th>24h change</th><th>Market cap</th><th>Watch</th></tr></thead><tbody id="coinRows"></tbody></table><div class="empty" id="empty" hidden>No matching coins. Try another search.</div></div>
+ <div class="sectionhead" id="watchlist"><div><h2>Your watchlist</h2><div class="small">Your selections remain while this browser page is open.</div></div></div>
+ <div class="card"><div id="watchText" class="small">No coins saved yet. Tap a star in the market table to build your watchlist.</div></div>
+ <div class="sectionhead" id="about"><h2>About Kasee Crypto Market</h2></div>
+ <div class="card"><p style="margin-top:0">Kasee Crypto Market is an independent cryptocurrency information dashboard concept. Its purpose is to make market prices and basic market information easier to follow.</p><p class="small" style="margin-bottom:0">This prototype does not execute trades, hold crypto, provide personalised investment advice or guarantee returns. Crypto prices are volatile. Always verify information before making financial decisions.</p></div>
+</main>
+<footer>© 2026 Kasee Crypto Market · Prototype v0.1 · Demo values only</footer>
+<script>
+const coins=[
+["Bitcoin","BTC",67420,2.40,1320000000000],["Ethereum","ETH",3520,1.15,423000000000],["Tether","USDT",1,0.01,112000000000],["BNB","BNB",590,-0.45,87000000000],["Solana","SOL",145,4.12,65000000000],
+["XRP","XRP",0.62,-1.20,34000000000],["USD Coin","USDC",1,0.00,32000000000],["Dogecoin","DOGE",0.16,3.20,23000000000],["Toncoin","TON",6.8,1.75,19000000000],["Cardano","ADA",0.45,-0.80,16000000000],
+["Avalanche","AVAX",36,2.10,14000000000],["Shiba Inu","SHIB",0.000024,1.80,13000000000],["Polkadot","DOT",7.2,-0.60,10000000000],["Chainlink","LINK",16,2.45,9500000000],["TRON","TRX",0.12,0.70,9000000000],
+["Bitcoin Cash","BCH",430,-0.35,8500000000],["Uniswap","UNI",10,1.90,6000000000],["Litecoin","LTC",82,0.50,6100000000],["Polygon","MATIC",0.72,-1.10,5500000000],["Internet Computer","ICP",12,2.20,5200000000],
+["NEAR Protocol","NEAR",6.5,3.10,4800000000],["Ethereum Classic","ETC",25,-0.90,3700000000],["Stellar","XLM",0.11,0.40,3300000000],["Filecoin","FIL",5.4,1.30,3100000000],["Cosmos","ATOM",8.1,-0.70,3000000000],
+["Hedera","HBAR",0.09,2.00,2900000000],["Aptos","APT",9.2,1.60,2800000000],["Arbitrum","ARB",1.1,-1.40,2700000000],["VeChain","VET",0.035,0.90,2500000000],["Optimism","OP",2.5,1.25,2400000000],
+["Maker","MKR",2700,0.80,2300000000],["Render","RNDR",8.5,3.40,2200000000],["Cronos","CRO",0.12,-0.20,2100000000],["Injective","INJ",26,2.70,2000000000],["The Graph","GRT",0.25,1.10,1900000000],
+["THORChain","RUNE",5.8,-0.50,1800000000],["Algorand","ALGO",0.19,0.65,1700000000],["Fantom","FTM",0.78,2.30,1600000000],["Sui","SUI",1.3,4.00,1500000000],["Pepe","PEPE",0.000008,5.10,1400000000],
+["Kaspa","KAS",0.14,1.70,1300000000],["Lido DAO","LDO",2.1,-0.40,1200000000],["Aave","AAVE",95,1.40,1100000000],["EOS","EOS",0.78,-0.85,1000000000],["Tezos","XTZ",0.95,0.30,950000000],
+["Axie Infinity","AXS",7.2,2.10,900000000],["The Sandbox","SAND",0.42,-1.00,850000000],["Decentraland","MANA",0.48,0.75,800000000],["Gala","GALA",0.045,1.55,750000000],["Immutable","IMX",2.1,2.80,700000000]
+];
+let watch=new Set();let currency="USD";
+const fmt=n=>currency==="USD"?"$"+n.toLocaleString("en-US",{maximumFractionDigits:n<0.01?8:2}):"KSh "+(n*130).toLocaleString("en-KE",{maximumFractionDigits:n<0.01?5:2});
+function render(){
+ const q=document.getElementById("search").value.toLowerCase(),f=document.getElementById("filter").value;
+ const filtered=coins.filter(c=>(c[0].toLowerCase().includes(q)||c[1].toLowerCase().includes(q))&&(f==="all"||watch.has(c[1])));
+ const body=document.getElementById("coinRows");body.innerHTML="";
+ filtered.forEach((c,i)=>{let tr=document.createElement("tr");let change=c[3]>=0? "positive":"negative";
+ tr.innerHTML=`<td><div class="coin"><span class="coinicon">${c[1].slice(0,3)}</span><span><span class="coinname">${c[0]}</span><span class="symbol">${c[1]}</span></span></div></td><td>${fmt(c[2])}</td><td class="${change}">${c[3]>0?"+":""}${c[3].toFixed(2)}%</td><td>${currency==="USD"?"$":"KSh "}${(c[4]*(currency==="USD"?1:130)).toLocaleString("en-US",{maximumFractionDigits:0})}</td><td><button class="star ${watch.has(c[1])?"on":""}" data-symbol="${c[1]}" aria-label="Toggle ${c[1]} watchlist">${watch.has(c[1])?"★":"☆"}</button></td>`;
+ body.appendChild(tr)});
+ document.getElementById("empty").hidden=filtered.length>0;
+ document.getElementById("watchCount").textContent=watch.size;
+ document.getElementById("watchText").textContent=watch.size?Array.from(watch).join(" · "):"No coins saved yet. Tap a star in the market table to build your watchlist.";
+ body.querySelectorAll(".star").forEach(b=>b.addEventListener("click",()=>{let s=b.dataset.symbol;watch.has(s)?watch.delete(s):watch.add(s);render()}));
+}
+document.getElementById("search").addEventListener("input",render);
+document.getElementById("filter").addEventListener("change",render);
+document.getElementById("currency").addEventListener("change",e=>{currency=e.target.value;document.getElementById("btc").textContent=fmt(67420);document.getElementById("eth").textContent=fmt(3520);render()});
+document.getElementById("refresh").addEventListener("click",()=>{render();document.getElementById("refresh").textContent="✓ Demo refreshed";setTimeout(()=>document.getElementById("refresh").textContent="↻ Refresh demo",1200)});
+render();
+</script>
+</body></html>
